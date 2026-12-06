@@ -1,5 +1,13 @@
 import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import {
+  SiteHeader,
+  SplitReveal,
+  HeadlineRule,
+  AnimatedCounter,
+  PreFooterCTA,
+  SiteFooter
+} from '../components/WedesignShared'
 
 const SERVICES = [
   {
@@ -44,31 +52,69 @@ const SERVICES = [
   }
 ]
 
+const KPI_STATS = [
+  {
+    start: 1,
+    target: 70,
+    suffix: '%+',
+    decimals: 0,
+    label:
+      'Increase in brand visibility through strategic SEO, Meta Ads, and performance-driven digital marketing campaigns.'
+  },
+  {
+    start: 1,
+    target: 2,
+    suffix: 'x ↑',
+    decimals: 0,
+    label:
+      'Twice better click through rate of our ads than industry average. Great Ads = More Quality Clicks.'
+  },
+  {
+    start: 1,
+    target: 30,
+    suffix: '% ↓',
+    decimals: 0,
+    label:
+      'At least 30% lower CPMs on average. Perks of killer ads with a solid media buying strategy.'
+  },
+  {
+    start: 1,
+    target: 83.33,
+    suffix: '%',
+    decimals: 2,
+    label:
+      'Execution to success rate. 8 out of 10 times we ideate and execute an ad, it deliver results.'
+  }
+]
+
 const TESTIMONIALS = [
   {
-    quote: "Paradox brings a fresh perspective to every project, sparking new ideas that really resonate. With a small team on our end, their blend of tech know-how and marketing savvy is invaluable. It's not just about getting things done — it's about crafting strategies that really hit the mark, and they consistently deliver.",
-    author: 'SVP of Growth — Leading Jewelry / Fashion Brand'
+    quote:
+      "I've been a freelance video editor stuck with local clients. Paradox built my personal brand from scratch, be it positioning, content, and everything. In a month, I got an international lead and high-budget leads. Thanks, Team Paradox!",
+    author: 'Surya Velmayil — Editor, Screenplay Writer'
   },
   {
-    quote: "Working with Paradox transformed our social media presence completely. They understood our brand voice from day one and built a content engine that has driven real, measurable growth. Our lead generation is up 3x since we started.",
-    author: 'VP of Marketing — Entertainment Company'
+    quote:
+      'We collaborated with Paradox Agency for content writing and voice-over support for our Vietnam travel campaigns. The storytelling and emotional tone in the voiceovers helped us connect better with our target audience.',
+    author: 'MyHanoiTrip — Travel Agency'
   },
   {
-    quote: "The team at Paradox is exceptional. They don't just execute campaigns — they think like partners. Every decision is grounded in data and driven by results. Highly recommend to any brand serious about growth.",
-    author: 'CEO — Travel & Hospitality Brand'
+    quote:
+      'I have been working with the Paradox team for content writing and voice-overs. They deeply focus on quality and final output, flexible to multiple iterations even at 2 a.m. I wish to be a part of them for continuous growth.',
+    author: 'Muvidha Styles — Clothing Brand'
+  },
+  {
+    quote:
+      'We approached Paradox to run our Meta Ads campaign. Within just 5 days, they hit our 30-day target. By day 30, they had delivered 4x the results we initially aimed for. Paradox is the right choice.',
+    author: 'EduPath Consulting Services — Education Consultancy'
   }
 ]
 
 function ServicesPage() {
-  const [scrolled, setScrolled] = useState(false)
   const [testimonialIdx, setTestimonialIdx] = useState(0)
-  const year = new Date().getFullYear()
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    const handleScroll = () => setScrolled(window.scrollY > 60)
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
   const prevTestimonial = () =>
@@ -78,32 +124,22 @@ function ServicesPage() {
 
   return (
     <div className="sp-page">
+      {/* 105px Dark Charcoal Header with multicolor logo + purple START */}
+      <SiteHeader theme="services" activePage="services" />
 
-      {/* ── Navigation ── */}
-      <header className={`sp-nav ${scrolled ? 'sp-nav--scrolled' : ''}`}>
-        <Link to="/" className="sp-nav-logo" aria-label="Paradox Home">
-          <span className="sp-lb sp-lb1" />
-          <span className="sp-lb sp-lb2" />
-          <span className="sp-lb sp-lb3" />
-          <span className="sp-lb sp-lb4" />
-        </Link>
-        <nav className="sp-nav-links">
-          <Link to="/about" className="sp-nav-item">About</Link>
-          <Link to="/work" className="sp-nav-item">Work</Link>
-          <Link to="/services" className="sp-nav-item sp-nav-active">Services</Link>
-          <Link to="/start" className="sp-nav-cta">Start</Link>
-        </nav>
-      </header>
-
-      {/* ── Hero ── dark charcoal, centered title + subtitle */}
+      {/* Dark Hero + 3D Studio Desk Illustration */}
       <section className="sp-hero">
         <div className="sp-hero-body">
-          <h1 className="sp-hero-title">Our Services</h1>
-          <p className="sp-hero-subtitle">
-            We build brands, grow audiences, and drive measurable results.
-          </p>
+          <SplitReveal>
+            <h1 className="sp-hero-title">Our Services</h1>
+          </SplitReveal>
+          <SplitReveal delay={100}>
+            <p className="sp-hero-subtitle">
+              We create brands, build products, and market all things.
+            </p>
+          </SplitReveal>
         </div>
-        {/* Decorative 3D-style monitor illustration using pure CSS */}
+
         <div className="sp-hero-illustration" aria-hidden="true">
           <div className="sp-monitor">
             <div className="sp-monitor-screen">
@@ -121,46 +157,64 @@ function ServicesPage() {
         </div>
       </section>
 
-      {/* ── What We Do + Cards ── dark bg, cream cards */}
+      {/* Dark Agency Intro + 4 Animated KPI Counters */}
+      <section className="wdla-sv-intro-section">
+        <div className="wdla-container-wide">
+          <SplitReveal>
+            <p className="wdla-sv-intro-copy">
+              Most agencies give you more &mdash; more ads, more posts, more spend. We give you less noise and more signal. Our approach is built on a simple paradox: focus narrows, results expand.
+            </p>
+          </SplitReveal>
+
+          <div className="wdla-stats-grid">
+            {KPI_STATS.map((stat) => (
+              <AnimatedCounter key={stat.label} {...stat} light />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What We Do + Pure White Cards on Dark Charcoal */}
       <section className="sp-what-section">
         <div className="sp-what-header">
-          <div className="sp-what-line" />
-          <h2 className="sp-what-title">What We Do</h2>
+          <HeadlineRule light />
+          <SplitReveal>
+            <h2 className="sp-what-title">What We Do</h2>
+          </SplitReveal>
         </div>
 
         <div className="sp-cards-grid">
           {SERVICES.map((svc) => (
-            <div key={svc.num} className="sp-scard">
+            <Link to="/start" key={svc.num} className="sp-scard">
               <div className="sp-scard-top">
                 <span className="sp-scard-name">{svc.name}</span>
-                <span className="sp-scard-arrow">→</span>
+                <span className="sp-scard-arrow">&rarr;</span>
               </div>
               <ul className="sp-scard-list">
                 {svc.items.map((item) => (
                   <li key={item} className="sp-scard-item">
-                    <span className="sp-scard-dash">—</span>
+                    <span className="sp-scard-dash">&mdash;</span>
                     {item}
                   </li>
                 ))}
               </ul>
               <span className="sp-scard-num">{svc.num}</span>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
 
-      {/* ── Testimonials ── dark charcoal, quote + up/down nav */}
+      {/* Client Testimonials Slider */}
       <section className="sp-testimonials">
         <div className="sp-testi-inner">
-          <div className="sp-testi-quote-icon">"</div>
+          <div className="sp-testi-quote-ring">
+            <span className="sp-testi-quote-icon">&ldquo;</span>
+          </div>
           <div className="sp-testi-content">
             <p className="sp-testi-text" key={testimonialIdx}>
               {TESTIMONIALS[testimonialIdx].quote}
             </p>
-            <p className="sp-testi-author">
-              {TESTIMONIALS[testimonialIdx].author}
-            </p>
-            {/* Dot indicators */}
+            <p className="sp-testi-author">{TESTIMONIALS[testimonialIdx].author}</p>
             <div className="sp-testi-dots">
               {TESTIMONIALS.map((_, i) => (
                 <button
@@ -172,7 +226,6 @@ function ServicesPage() {
               ))}
             </div>
           </div>
-          {/* Up / Down nav arrows */}
           <div className="sp-testi-nav">
             <button className="sp-testi-arrow" onClick={prevTestimonial} aria-label="Previous testimonial">
               &#8963;
@@ -184,66 +237,9 @@ function ServicesPage() {
         </div>
       </section>
 
-      {/* ── CTA ── light gray, centered */}
-      <section className="sp-cta-section">
-        <p className="sp-cta-tagline">choose your own adventure</p>
-        <Link to="/start" className="sp-cta-button">START NOW</Link>
-      </section>
-
-      {/* ── Footer ── */}
-      <footer className="sp-footer">
-        <div className="sp-footer-inner">
-          <div className="sp-footer-brand">
-            <div className="sp-footer-logo">
-              <span className="ft-logo-bar ft-bar1" />
-              <span className="ft-logo-bar ft-bar2" />
-              <span className="ft-logo-bar ft-bar3" />
-              <span className="ft-logo-bar ft-bar4" />
-            </div>
-            <p className="sp-footer-tag">
-              Paradox is a social media leadgen agency that makes your brand{' '}
-              <span className="ft-tagline-highlight">impossible to ignore.</span>
-            </p>
-          </div>
-          <div className="ft-cols">
-            <div className="ft-col">
-              <h4 className="ft-col-title">Quick Links</h4>
-              <ul className="ft-col-list">
-                <li><Link to="/" className="ft-link">Home</Link></li>
-                <li><Link to="/about" className="ft-link">About</Link></li>
-                <li><Link to="/services" className="ft-link">Services</Link></li>
-                <li><Link to="/work" className="ft-link">Work</Link></li>
-                <li><Link to="/start" className="ft-link">Contact</Link></li>
-              </ul>
-            </div>
-            <div className="ft-col">
-              <h4 className="ft-col-title">Latest Works</h4>
-              <ul className="ft-col-list">
-                <li><Link to="/work/myhanoitrip" className="ft-link">MyHanoiTrip.com</Link></li>
-                <li><Link to="/work/studio-designer" className="ft-link">Studio Designer</Link></li>
-                <li><Link to="/work/brand-activation" className="ft-link">Brand Activation</Link></li>
-                <li><Link to="/start" className="ft-link">View All Work</Link></li>
-              </ul>
-            </div>
-            <div className="ft-col">
-              <h4 className="ft-col-title">Industries</h4>
-              <ul className="ft-col-list">
-                <li><Link to="/start" className="ft-link">Travel & Tourism</Link></li>
-                <li><Link to="/start" className="ft-link">eCommerce</Link></li>
-                <li><Link to="/start" className="ft-link">Professional Services</Link></li>
-                <li><Link to="/start" className="ft-link">Food & Beverage</Link></li>
-                <li><Link to="/start" className="ft-link">Fashion & Lifestyle</Link></li>
-                <li><Link to="/start" className="ft-link">Film & Media</Link></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-        <div className="ft-bottom">
-          <p className="ft-copy">&copy; {year} Paradox. All Rights Reserved.</p>
-          <p className="ft-made">Made with precision.</p>
-        </div>
-      </footer>
-
+      {/* Shared Light Pre-Footer CTA & Black Footer */}
+      <PreFooterCTA />
+      <SiteFooter />
     </div>
   )
 }

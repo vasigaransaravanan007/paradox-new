@@ -1,73 +1,102 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { CASE_STUDIES } from '../data/caseStudies'
+import { SiteHeader, SplitReveal, PreFooterCTA, SiteFooter } from '../components/WedesignShared'
 
 function WorkPage() {
+  const [selectedStudy, setSelectedStudy] = useState(null)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
-    <div style={containerStyle}>
-      <div style={overlayStyle}></div>
-      <div style={contentStyle}>
-        <h1 style={titleStyle}>OUR WORK</h1>
-        <p style={textStyle}>Explore our curated projects, digital experiences, and brand stories designed to captivate audiences and leave a lasting impression.</p>
-        <Link to="/" style={btnStyle}>BACK TO HOME</Link>
-      </div>
+    <div className="wdla-work-page">
+      {/* 105px White Header with multicolor logo + pastel yellow START */}
+      <SiteHeader theme="work" activePage="work" />
+
+      {/* Masthead on #FFFFFF */}
+      <section className="wdla-work-masthead">
+        <div className="wdla-work-masthead-inner">
+          <SplitReveal>
+            <h1 className="wdla-work-xl">Case Studies</h1>
+          </SplitReveal>
+          <SplitReveal delay={100}>
+            <h2 className="wdla-work-sub">
+              No matter what size or industry; we will strategize, develop, and optimize the best solution for you.
+            </h2>
+          </SplitReveal>
+          <div className="wdla-work-cta-wrap">
+            <Link to="/start" className="wdla-pill-solid">
+              Get a Free Quote <span aria-hidden="true">&rarr;</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Staggered 2-Column Masonry Portfolio Grid on #FAFAFA */}
+      <section className="wdla-work-masonry-section">
+        <div className="wdla-work-masonry-grid">
+          {CASE_STUDIES.map((study, idx) => (
+            <article
+              key={study.id}
+              className={`wdla-work-card ${idx % 2 === 1 ? 'is-staggered' : ''}`}
+              onClick={() => setSelectedStudy(study)}
+            >
+              <div className="wdla-work-card-media">
+                <img src={study.image} alt={study.title} className="wdla-work-card-img" />
+              </div>
+              <div className="wdla-work-card-meta">
+                <span className="wdla-work-card-cat">{study.category}</span>
+                <h3 className="wdla-work-card-title">{study.title}</h3>
+                <p className="wdla-work-card-result">{study.resultGiven}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {selectedStudy && (
+        <div className="case-modal-backdrop" onClick={() => setSelectedStudy(null)}>
+          <div className="case-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="case-modal-close"
+              onClick={() => setSelectedStudy(null)}
+              aria-label="Close case study details"
+            >
+              &times;
+            </button>
+            <div className="case-modal-media">
+              <img src={selectedStudy.image} alt={selectedStudy.title} />
+            </div>
+            <div className="case-modal-body">
+              <span className="case-modal-cat">{selectedStudy.category}</span>
+              <h3 className="case-modal-title">{selectedStudy.title}</h3>
+              <div className="case-modal-meta">
+                <div>
+                  <span className="case-modal-meta-label">WHAT WE DID</span>
+                  <p className="case-modal-meta-val">{selectedStudy.whatWeDid}</p>
+                </div>
+                <div>
+                  <span className="case-modal-meta-label">RESULT GIVEN</span>
+                  <p className="case-modal-meta-result">{selectedStudy.resultGiven}</p>
+                </div>
+              </div>
+              <p className="case-modal-desc">{selectedStudy.description}</p>
+              <Link to="/start" className="case-modal-cta">
+                START A PROJECT LIKE THIS &rarr;
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Shared Pre-Footer CTA & Black Footer */}
+      <PreFooterCTA />
+      <SiteFooter />
     </div>
   )
-}
-
-const containerStyle = {
-  position: 'relative',
-  width: '100vw',
-  height: '100vh',
-  backgroundImage: "url('/bg.jpg')",
-  backgroundSize: 'cover',
-  backgroundPosition: 'center',
-  display: 'flex',
-  alignItems: 'center',
-  justifyContent: 'center',
-  fontFamily: 'Montserrat, sans-serif'
-}
-
-const overlayStyle = {
-  position: 'absolute',
-  inset: 0,
-  background: 'rgba(15, 23, 42, 0.75)',
-  zIndex: 1
-}
-
-const contentStyle = {
-  position: 'relative',
-  zIndex: 10,
-  textAlign: 'center',
-  maxWidth: '600px',
-  padding: '20px'
-}
-
-const titleStyle = {
-  fontSize: '3rem',
-  fontWeight: '800',
-  color: '#ffffff',
-  marginBottom: '20px',
-  letterSpacing: '0.1em'
-}
-
-const textStyle = {
-  fontSize: '1.1rem',
-  color: 'rgba(255, 255, 255, 0.8)',
-  lineHeight: '1.6',
-  marginBottom: '40px'
-}
-
-const btnStyle = {
-  fontSize: '0.9rem',
-  fontWeight: '600',
-  color: '#453207',
-  backgroundColor: '#fdd870',
-  textDecoration: 'none',
-  letterSpacing: '0.15em',
-  padding: '14px 28px',
-  borderRadius: '4px',
-  boxShadow: '0 4px 14px rgba(253, 216, 112, 0.25)',
-  transition: 'all 0.2s ease'
 }
 
 export default WorkPage

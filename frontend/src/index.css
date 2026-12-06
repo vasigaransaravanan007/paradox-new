@@ -427,164 +427,397 @@ body {
   }
 }
 
-/* Featured Case Studies Section (wedesign.la inspired red slider) */
+/* Featured Case Studies Section (Blue Yonder Industries 3D Flip Grid) */
 .case-studies-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background-color: #de3c3c; /* Bright solid red background matching reference */
-  padding: 120px 8%;
+  background-color: #de3c3c;
+  padding: 110px 7%;
   color: #ffffff;
   z-index: 10;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  overflow: hidden;
 }
 
 .cases-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 60px;
+  align-items: flex-end;
+  gap: 24px;
+  margin-bottom: 48px;
   width: 100%;
+  flex-wrap: wrap;
+}
+
+.cases-eyebrow {
+  display: inline-block;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 10px;
 }
 
 .cases-title {
   font-family: var(--font-primary);
   font-size: clamp(32px, 4vw, 48px);
-  font-weight: 300; /* Elegant thin weight */
+  font-weight: 300;
   color: #ffffff;
   letter-spacing: -1px;
+  margin: 0;
 }
 
-/* Slider Navigation Controls */
-.cases-controls {
-  display: flex;
-  gap: 15px;
+.cases-subtitle {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 340px;
+  line-height: 1.5;
+  margin: 0;
 }
 
-.control-btn {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition-medium);
+/* 3-column Blue Yonder style card grid */
+.cases-flip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
 }
 
-.control-btn:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
+.case-flip-card {
+  perspective: 1200px;
+  height: 360px;
+  outline: none;
 }
 
-/* Simple CSS Arrows */
-.arrow-left, .arrow-right {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-top: 2px solid #ffffff;
-  border-left: 2px solid #ffffff;
-  transition: var(--transition-fast);
-}
-
-.arrow-left {
-  transform: rotate(-45deg);
-  margin-left: 4px;
-}
-
-.arrow-right {
-  transform: rotate(135deg);
-  margin-right: 4px;
-}
-
-.control-btn:hover .arrow-left,
-.control-btn:hover .arrow-right {
-  border-color: #de3c3c;
-}
-
-/* Slider Track Sizing & Masking */
-.cases-slider-container {
+.case-flip-inner {
   position: relative;
   width: 100%;
-  overflow: visible; /* Allows next slide to bleed out on the right */
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  border-radius: 12px;
 }
 
-.cases-slider-track {
-  display: flex;
-  gap: 40px;
-  width: max-content;
+.case-flip-card:hover .case-flip-inner,
+.case-flip-card:focus-within .case-flip-inner {
+  transform: rotateY(180deg);
 }
 
-/* Slider Card Layout */
-.case-card {
-  width: 48vw; /* Large wide cards */
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  opacity: 0.6; /* Unfocused slides are semi-transparent red */
-  transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-.case-card.active {
-  opacity: 1; /* Center active slide fully bright */
-}
-
-.case-image-wrapper {
-  position: relative;
+.case-flip-front,
+.case-flip-back {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
+  border-radius: 12px;
   overflow: hidden;
-  border-radius: 4px; /* Rectangle card matching design */
-  background-color: rgba(0, 0, 0, 0.1);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
 }
 
-.case-image {
+/* Front face: full-bleed photo + bottom gradient + title */
+.case-flip-front {
+  background-color: #0b163b;
+}
+
+.case-flip-image {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.8s ease;
+  display: block;
+  transition: transform 0.6s ease;
 }
 
-.case-card:hover .case-image {
-  transform: scale(1.03); /* Soft subtle zoom on hover */
+.case-flip-card:hover .case-flip-image {
+  transform: scale(1.04);
 }
 
-/* Slide metadata info */
-.case-info {
-  margin-top: 25px;
+.case-flip-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(5, 13, 42, 0.92) 0%,
+    rgba(5, 13, 42, 0.45) 45%,
+    rgba(5, 13, 42, 0.08) 100%
+  );
+}
+
+.case-flip-front-content {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 6px;
 }
 
-.case-category {
+.case-flip-front-cat {
   font-family: var(--font-primary);
-  font-size: 12px;
-  font-weight: 500;
-  color: rgba(255, 255, 255, 0.70);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
   text-transform: uppercase;
-  letter-spacing: 1.5px;
-  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.78);
 }
 
-.case-link {
+.case-flip-front-title {
   font-family: var(--font-primary);
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 700;
   color: #ffffff;
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 1.5px;
-  transition: opacity 0.2s ease;
+  margin: 0;
+  line-height: 1.2;
 }
 
-.case-link:hover {
-  opacity: 0.85;
+/* Back face: deep navy Blue Yonder style info card */
+.case-flip-back {
+  background-color: #07174b;
+  color: #ffffff;
+  transform: rotateY(180deg);
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.case-flip-back-top {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.case-flip-back-cat {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.case-flip-back-title {
+  font-family: var(--font-primary);
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.case-flip-divider {
+  display: block;
+  width: 34px;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.35);
+  margin-top: 8px;
+}
+
+.case-flip-back-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.case-flip-detail-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.case-flip-label,
+.case-flip-label-muted {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.case-flip-label-muted {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.case-flip-text {
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.case-flip-result {
+  font-family: var(--font-primary);
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.35;
+  letter-spacing: 0.2px;
+}
+
+.case-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  font-family: var(--font-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.case-flip-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+/* Case Study Detail Modal */
+.case-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 28, 0.78);
+  backdrop-filter: blur(6px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.case-modal {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  background: #07174b;
+  color: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.5);
+}
+
+.case-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(7, 23, 75, 0.8);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.case-modal-media {
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+}
+
+.case-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.case-modal-body {
+  padding: 28px 30px 32px;
+}
+
+.case-modal-cat {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #60a5fa;
+}
+
+.case-modal-title {
+  font-size: 28px;
+  font-weight: 800;
+  margin: 6px 0 20px;
+}
+
+.case-modal-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.case-modal-meta-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 4px;
+}
+
+.case-modal-meta-val,
+.case-modal-meta-result {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.case-modal-meta-result {
+  font-weight: 800;
+  color: #fde047;
+}
+
+.case-modal-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0 0 24px;
+}
+
+.case-modal-cta {
+  display: inline-block;
+  padding: 12px 22px;
+  background: #de3c3c;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  border-radius: 6px;
+}
+
+@media (max-width: 1024px) {
+  .cases-flip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 /* Mobile responsive fixes */
@@ -594,22 +827,17 @@ body {
     min-height: auto;
   }
   .cases-header {
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
-  .case-card {
-    width: 78vw; /* Full width cards on mobile */
+  .cases-flip-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
   }
-  .case-link {
-    font-size: 20px;
+  .case-flip-card {
+    height: 330px;
   }
-  .cases-slider-track {
-    transform: none !important; /* Let standard flex overflow handle mobile swipe */
-    overflow-x: auto;
-    width: auto;
-    padding-bottom: 20px;
-  }
-  .cases-controls {
-    display: none; /* Hide button controls on mobile touch layout */
+  .case-modal-meta {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -1408,66 +1636,696 @@ body {
   }
 }
 
-/* About Page Styles */
-.about-page-wrapper {
-  background-color: #0b0b0c;
-  color: #ffffff;
+/* =====================================================
+   ABOUT PAGE — wedesign.la/about/ faithful clone
+   ===================================================== */
+.wdla-about-page {
+  background-color: #ffffff;
+  color: #333333;
+  font-family: 'Inter', var(--font-primary), sans-serif;
   min-height: 100vh;
-  padding-top: 100px; /* offset for nav */
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  font-family: var(--font-primary);
+  overflow-x: hidden;
 }
 
-.about-main {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 60px 8%;
-  max-width: 1400px;
+/* Overlaid Transparent Header */
+.wdla-header {
+  position: relative;
+  z-index: 9995;
+  margin-bottom: -120px;
+  width: 100%;
+}
+
+.wdla-header-inner {
+  max-width: 1650px;
+  min-height: 120px;
   margin: 0 auto;
-  width: 100%;
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 60px;
-  align-items: center;
-  width: 100%;
-}
-
-.about-left {
-  max-width: 550px;
-}
-
-.about-process-tag {
-  font-family: var(--font-headline);
-  font-size: 14px;
-  font-weight: 700;
-  color: #888888;
-  letter-spacing: 3px;
-  margin-bottom: 20px;
-  text-transform: uppercase;
-}
-
-.about-title {
-  font-family: var(--font-headline);
-  font-size: 54px;
-  font-weight: 900;
-  line-height: 1.15;
-  color: #ffffff;
-  letter-spacing: -1px;
-}
-
-.about-right {
+  padding: 0 50px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: space-between;
+}
+
+.wdla-logo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.wdla-logo--img {
+  position: relative;
+  left: 0;
+  top: 8px;
+}
+
+.wdla-header--home .wdla-header-inner {
+  max-width: 100%;
+  padding: 0 8%;
+}
+
+.wdla-header--home .wdla-logo--img {
+  left: 0;
+  top: 14px;
+}
+
+.wdla-logo-img {
+  height: 46px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+.wdla-logo--img:hover .wdla-logo-img {
+  transform: translateY(-3px) scale(1.06);
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.28));
+}
+
+.wdla-logo.is-on-dark .wdla-logo-img {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.25));
+}
+
+.wdla-logo.is-on-dark:hover .wdla-logo-img {
+  filter: drop-shadow(0 6px 20px rgba(255, 255, 255, 0.42));
+}
+
+.wdla-nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.wdla-nav-link {
+  position: relative;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 24px;
+  padding: 4px 8px;
+  color: #c3c3c3;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.wdla-nav-link::after {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  height: 1px;
+  background-color: #ffffff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.wdla-nav-link:hover,
+.wdla-nav-link.is-active {
+  color: #ffffff;
+}
+
+.wdla-nav-link:hover::after,
+.wdla-nav-link.is-active::after {
+  opacity: 1;
+}
+
+.wdla-topnav-btn {
+  margin-left: 10px;
+  padding: 15px 30px;
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  background-color: #e2e2e2;
+  color: #222222;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.wdla-topnav-btn:hover {
+  background-color: #ffffff;
+  color: #000000;
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Hero Section (50vh) */
+.wdla-hero {
   position: relative;
   width: 100%;
+  min-height: 50vh;
+  height: 450px;
+  background-image: url('/images/about-crowd.jpg');
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+}
+
+.wdla-hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.wdla-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 12, 22, 0.62);
+  z-index: 1;
+}
+
+.wdla-hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.wdla-hero-eyebrow {
+  margin: 60px 0 10px 0;
+  font-size: clamp(16px, 2.2vw, 31.3px);
+  font-weight: 300;
+  color: #f8f8f8;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.wdla-hero-display {
+  margin: 0;
+  font-size: clamp(48px, 8.5vw, 120px);
+  font-weight: 800;
+  line-height: 1;
+  color: #f8f8f8;
+  letter-spacing: -1px;
+  text-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Split-Text Line Mask Reveal & Headline Rule */
+.wdla-split-wrap {
+  overflow: hidden;
+}
+
+.wdla-split-inner {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.wdla-split-wrap.is-animated .wdla-split-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.wdla-headline-rule {
+  width: 60px;
+  height: 1px;
+  background-color: #555555;
+  margin: 0 auto 18px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.wdla-headline-rule.is-animated {
+  transform: scaleX(1);
+}
+
+/* Section 1: White Intro + Stats + Awards */
+.wdla-section-white {
+  background-color: #ffffff;
+  padding: clamp(50px, 7vw, 100px) 6%;
+}
+
+.wdla-container-wide {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.wdla-container-narrow {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.wdla-text-center {
+  text-align: center;
+}
+
+.wdla-origin-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.wdla-origin-body {
+  font-family: 'Inter', var(--font-primary), sans-serif;
+  font-size: clamp(22px, 2.2vw, 31px);
+  font-weight: 300;
+  line-height: 1.52;
+  color: #555555;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.wdla-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(48px, 6vw, 84px);
+  text-align: center;
+  width: 100%;
+}
+
+.wdla-counter {
+  min-width: 0;
+}
+
+.wdla-counter-num {
+  font-size: clamp(30px, 3.8vw, 58px);
+  font-weight: 100;
+  letter-spacing: -1.5px;
+  line-height: 1.18;
+  color: #555555;
+  white-space: nowrap;
+}
+
+.wdla-counter-label {
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: #7a7a7a;
+}
+
+.wdla-awards-grid {
+  max-width: 845px;
+  margin: 100px auto 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.wdla-award-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.wdla-award-placeholder {
+  width: 98px;
+  height: 125px;
+  border: 1px dashed #e2e2e2;
+  border-radius: 4px;
+  background-color: #fafafa;
+}
+
+.wdla-award-caption {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 17.7px;
+  color: #7a7a7a;
+  margin: 0;
+  min-height: 18px;
+}
+
+/* Section 2: Industries & Asymmetric Right-Bleed Mask Parallax */
+.wdla-section-light {
+  background-color: #f8f8f8;
+  padding-top: clamp(50px, 10vw, 160px);
+  margin-bottom: clamp(50px, 10vw, 160px);
+}
+
+.wdla-h2 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 200;
+  letter-spacing: -0.5px;
+  line-height: 1.28;
+  color: #555555;
+  margin: 0;
+}
+
+.wdla-industries-copy {
+  max-width: 820px;
+  margin: clamp(30px, 4vw, 60px) auto 0;
+  padding: 0 20px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.8;
+  color: #333333;
+}
+
+.wdla-bleed-right {
+  position: relative;
+  width: calc(100% - (100vw - 1140px) / 2 - 20px);
+  max-width: 100%;
+  height: 450px;
+  margin-left: auto;
+  margin-top: clamp(40px, 6vw, 80px);
+  overflow: hidden;
+  background-color: #e8e8e8;
+}
+
+.wdla-mask-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform: translateX(0%);
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+  pointer-events: none;
+}
+
+.wdla-mask-layer-1 {
+  background-color: #f8f8f8;
+}
+
+.wdla-mask-layer-2 {
+  background-color: #181818;
+  transition-delay: 0.12s;
+}
+
+.wdla-bleed-right.is-revealed .wdla-mask-layer-1 {
+  transform: translateX(-101%);
+}
+
+.wdla-bleed-right.is-revealed .wdla-mask-layer-2 {
+  transform: translateX(-101%);
+}
+
+.wdla-parallax-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+  filter: grayscale(100%) contrast(1.08);
+  will-change: transform;
+}
+
+/* Section 3: Our Clients */
+.wdla-section-clients {
+  background-color: #ffffff;
+  padding: clamp(50px, 6vw, 100px) 6% clamp(60px, 10vw, 160px);
+}
+
+.wdla-clients-grid {
+  margin-top: clamp(40px, 6vw, 80px);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 28px;
+}
+
+.wdla-client-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 12px;
+  transition: transform 0.25s ease;
+}
+
+.wdla-client-cell:hover {
+  transform: translateY(-3px);
+}
+
+.wdla-client-logo-wrap {
+  width: 140px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.wdla-client-logo-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  filter: grayscale(100%);
+  opacity: 0.8;
+  transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+
+.wdla-client-cell:hover .wdla-client-logo-img {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.wdla-client-mark {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #181818;
+}
+
+.wdla-client-sub {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #888888;
+}
+
+/* Section 4: Our 360° Process (#181818) */
+.wdla-section-process {
+  background-color: #181818;
+  color: #ffffff;
+  padding: clamp(50px, 6vw, 90px) 6%;
+}
+
+.wdla-process-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.wdla-process-left {
+  width: 36%;
+}
+
+.wdla-process-title {
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 47px;
+  color: #ffffff;
+  margin: 0 0 22px;
+}
+
+.wdla-process-eyebrow {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+
+.wdla-process-right {
+  width: 64%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Section 5: Pre-Footer CTA */
+.wdla-prefooter {
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 70%, rgba(213, 210, 210, 0.64) 100%);
+  padding: clamp(60px, 8vw, 110px) 24px;
+  text-align: center;
+}
+
+.wdla-prefooter-label {
+  font-size: 20px;
+  font-weight: 300;
+  color: rgb(147, 147, 147);
+  margin: 0;
+}
+
+.wdla-start-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 15px 30px;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #222222;
+  background: transparent;
+  border: 2px solid #222222;
+  border-radius: 3px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.wdla-start-btn:hover {
+  background-color: #222222;
+  color: #ffffff;
+  border-color: #222222;
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.3);
+}
+
+/* Main Footer (#000000) */
+.wdla-footer {
+  background-color: #000000;
+  color: #a29f9f;
+}
+
+.wdla-footer-inner {
+  padding: 5% 8%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.wdla-footer-brand {
+  width: 35%;
+}
+
+.wdla-footer-logo {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 32px;
+  text-decoration: none;
+}
+
+.wdla-footer-logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.wdla-footer-tag {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.5em;
+  color: #a29f9f;
+  margin: 0;
+}
+
+.wdla-footer-spacer {
+  width: 14%;
+}
+
+.wdla-footer-col {
+  width: 17%;
+}
+
+.wdla-footer-heading {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2em;
+  color: #f8f8f8;
+  margin: 0 0 20px;
+}
+
+.wdla-footer-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wdla-footer-link {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5em;
+  color: #a29f9f;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.wdla-footer-link:hover {
+  color: #ffffff;
+}
+
+.wdla-copyright-bar {
+  min-height: 45px;
+  padding: 0 8% 24px;
+  display: flex;
+  align-items: center;
+}
+
+.wdla-copyright {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.5em;
+  color: #54595f;
+  margin: 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1024px) {
+  .wdla-bleed-right {
+    width: 100%;
+    height: 55vh;
+  }
+  .wdla-process-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .wdla-process-left,
+  .wdla-process-right {
+    width: 100%;
+  }
+  .wdla-footer-inner {
+    flex-wrap: wrap;
+  }
+  .wdla-footer-brand {
+    width: 100%;
+    margin-bottom: 24px;
+  }
+  .wdla-footer-spacer {
+    display: none;
+  }
+  .wdla-footer-col {
+    width: 30%;
+  }
+}
+
+@media (max-width: 767px) {
+  .wdla-header-inner {
+    padding: 0 20px;
+  }
+  .wdla-logo--img {
+    left: 0;
+    top: 4px;
+  }
+  .wdla-nav {
+    gap: 14px;
+  }
+  .wdla-topnav-btn {
+    padding: 10px 14px;
+    margin-left: 4px;
+  }
+  .wdla-stats-grid,
+  .wdla-awards-grid,
+  .wdla-clients-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wdla-footer-col {
+    width: 100%;
+  }
 }
 
 /* 360 Process Wheel */
@@ -1507,7 +2365,6 @@ body {
   transform-origin: center;
 }
 
-/* Hover / Active Linkages */
 .process-node-group:hover .process-node-circle,
 .process-node-group.active .process-node-circle {
   transform: scale(1.35);
@@ -1518,7 +2375,6 @@ body {
   transition: stroke-width 0.3s ease, stroke-dashoffset 0.3s ease, opacity 0.3s ease;
 }
 
-/* Pill Labels */
 .process-pill {
   position: absolute;
   display: flex;
@@ -1555,7 +2411,6 @@ body {
   border-radius: 50%;
 }
 
-/* Align right pills (default) */
 .process-pill.flow-right {
   transform: translateY(-50%);
 }
@@ -1566,7 +2421,6 @@ body {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
 }
 
-/* Align left-flowing pills correctly */
 .process-pill.flow-left {
   transform: translate(-100%, -50%);
 }
@@ -1577,21 +2431,6 @@ body {
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
 }
 
-@media (max-width: 1100px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-    gap: 60px;
-    justify-items: center;
-    text-align: center;
-  }
-  .about-left {
-    max-width: 600px;
-  }
-  .about-main {
-    padding: 40px 4%;
-  }
-}
-
 @media (max-width: 600px) {
   .process-wheel-container {
     transform: scale(0.68);
@@ -1600,85 +2439,711 @@ body {
   }
 }
 
-/* About Page - Industries Section */
-.about-industries-section {
-  background-color: #f8f8f9;
-  color: #1a1a1a;
-  padding: 140px 8% 0; /* Padding top is 140px to start beautifully below the nav header */
-  text-align: center;
-  width: 100%;
+
+/* =====================================================
+   MULTI-PAGE WEDESIGN.LA HEADER, HOME, WORK, SERVICES & CONTACT
+   ===================================================== */
+
+/* Solid vs Overlay Header & Per-Page Themes */
+.wdla-header.is-solid {
+  margin-bottom: 0;
 }
 
-.about-industries-container {
-  max-width: 1200px;
+.wdla-header--work {
+  background-color: #ffffff;
+}
+
+.wdla-header--services {
+  background-color: #181818;
+}
+
+.wdla-header--contact {
+  background-color: #ffffff;
+}
+
+.wdla-header--work .wdla-header-inner,
+.wdla-header--services .wdla-header-inner,
+.wdla-header--contact .wdla-header-inner {
+  min-height: 105px;
+}
+
+/* Logo bar color variations */
+.wdla-logo.is-black .sp-lb {
+  background-color: #111111;
+}
+
+.wdla-logo.is-multicolor .sp-lb1 {
+  background-color: #2563eb;
+}
+.wdla-logo.is-multicolor .sp-lb2 {
+  background-color: #9333ea;
+}
+.wdla-logo.is-multicolor .sp-lb3 {
+  background-color: #ec4899;
+}
+.wdla-logo.is-multicolor .sp-lb4 {
+  background-color: #ef4444;
+}
+
+/* Nav link colors on light headers */
+.wdla-header--work .wdla-nav-link,
+.wdla-header--contact .wdla-nav-link {
+  color: #777777;
+}
+
+.wdla-header--work .wdla-nav-link::after,
+.wdla-header--contact .wdla-nav-link::after {
+  background-color: #111111;
+}
+
+.wdla-header--work .wdla-nav-link:hover,
+.wdla-header--work .wdla-nav-link.is-active,
+.wdla-header--contact .wdla-nav-link:hover,
+.wdla-header--contact .wdla-nav-link.is-active {
+  color: #111111;
+}
+
+/* Per-page START button accents */
+.wdla-topnav-btn--home {
+  background-color: var(--color-btn-yellow);
+  color: var(--color-btn-yellow-text);
+}
+
+.wdla-topnav-btn--home:hover {
+  background-color: var(--color-btn-yellow-hover);
+  color: #ffffff;
+}
+
+.wdla-topnav-btn--work {
+  background-color: #fdd870;
+  color: #222222;
+}
+
+.wdla-topnav-btn--services {
+  background-color: #a855f7;
+  color: #ffffff;
+}
+
+.wdla-topnav-btn--contact {
+  background-color: #222222;
+  color: #ffffff;
+}
+
+.wdla-topnav-btn--contact:hover {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+/* Home Page — Mission, Dual Pill CTAs & Awards */
+.wdla-home-mission {
+  background-color: #ffffff;
+  padding: clamp(70px, 9vw, 130px) 6%;
+  color: #333333;
+}
+
+.wdla-mission-inner {
+  max-width: 1100px;
   margin: 0 auto;
+}
+
+.wdla-mission-eyebrow {
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.4px;
+  color: #7a7a7a;
+  margin: 0 0 22px;
+}
+
+.wdla-mission-headline {
+  font-size: clamp(28px, 3.2vw, 46px);
+  font-weight: 200;
+  line-height: 1.32;
+  letter-spacing: -0.5px;
+  color: #555555;
+  max-width: 920px;
+  margin: 0;
+}
+
+.wdla-mission-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.wdla-pill-outline,
+.wdla-pill-solid {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 28px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.wdla-pill-outline {
+  color: #222222;
+  background: transparent;
+  border: 1px solid #222222;
+}
+
+.wdla-pill-outline:hover {
+  background-color: #222222;
+  color: #ffffff;
+}
+
+.wdla-pill-solid {
+  color: #ffffff;
+  background-color: #000000;
+  border: 1px solid #000000;
+}
+
+.wdla-pill-solid:hover {
+  background-color: #222222;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -6px rgba(0, 0, 0, 0.28);
+}
+
+/* Home Page — Services Grid (#FFFFFF bg, #F8F8F8 cards, underline hover) */
+.wdla-home-services {
+  background-color: #ffffff;
+  padding: clamp(70px, 9vw, 130px) 6%;
+}
+
+.wdla-home-services-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.wdla-home-services-heading {
+  font-size: clamp(32px, 3.6vw, 52px);
+  font-weight: 200;
+  letter-spacing: -0.5px;
+  color: #555555;
+  margin: 0 0 48px;
+}
+
+.wdla-home-sv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.wdla-home-sv-card {
+  position: relative;
+  background-color: #f8f8f8;
+  padding: 36px 36px 56px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #333333;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.wdla-home-sv-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.06);
+}
+
+.wdla-home-sv-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.wdla-home-sv-name {
+  position: relative;
+  font-size: 26px;
+  font-weight: 300;
+  color: #333333;
+}
+
+.wdla-home-sv-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #222222;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.wdla-home-sv-card:hover .wdla-home-sv-name::after {
+  transform: scaleX(1);
+}
+
+.wdla-home-sv-arrow {
+  font-size: 20px;
+  color: #555555;
+  transition: transform 0.25s ease;
+}
+
+.wdla-home-sv-card:hover .wdla-home-sv-arrow {
+  transform: translateX(6px);
+}
+
+.wdla-home-sv-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wdla-home-sv-item {
+  font-size: 14px;
+  color: #555555;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wdla-home-sv-num {
+  position: absolute;
+  right: 28px;
+  bottom: 24px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #999999;
+}
+
+/* Work Page — Masthead & Staggered 2-Col Masonry */
+.wdla-work-page {
+  background-color: #ffffff;
+  color: #333333;
+  font-family: 'Inter', var(--font-primary), sans-serif;
+}
+
+.wdla-work-masthead {
+  background-color: #ffffff;
+  padding: 60px 6% 70px;
+  text-align: center;
+}
+
+.wdla-work-masthead-inner {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.wdla-work-xl {
+  font-size: clamp(46px, 6.8vw, 102px);
+  font-weight: 100;
+  letter-spacing: -2px;
+  line-height: 1.15;
+  color: #555555;
+  margin: 0 0 18px;
+}
+
+.wdla-work-sub {
+  font-size: clamp(18px, 1.8vw, 22px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: #555555;
+  margin: 0;
+}
+
+.wdla-work-cta-wrap {
+  margin-top: 32px;
+}
+
+.wdla-work-masonry-section {
+  background-color: #fafafa;
+  padding: 70px 6% 120px;
+}
+
+.wdla-work-masonry-grid {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4vw 6vw;
+  align-items: start;
+}
+
+.wdla-work-card {
+  cursor: pointer;
+}
+
+.wdla-work-card.is-staggered {
+  margin-top: 86px;
+}
+
+.wdla-work-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #ececec;
+}
+
+.wdla-work-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.wdla-work-card:hover .wdla-work-card-img {
+  transform: scale(1.04);
+}
+
+.wdla-work-card-meta {
+  padding-top: 18px;
+}
+
+.wdla-work-card-cat {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #888888;
+  margin-bottom: 6px;
+}
+
+.wdla-work-card-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 6px;
+}
+
+.wdla-work-card-result {
+  font-size: 14px;
+  font-weight: 400;
+  color: #666666;
+  margin: 0;
+}
+
+/* Services Page — Dark Intro, Light Counters & Quote Ring */
+.wdla-sv-intro-section {
+  background-color: #181818;
+  padding: clamp(50px, 7vw, 100px) 6% 40px;
+  color: #ffffff;
+}
+
+.wdla-sv-intro-copy {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 300;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.wdla-counter.is-light .wdla-counter-num {
+  color: #ffffff;
+}
+
+.wdla-counter.is-light .wdla-counter-label {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.wdla-headline-rule.is-light {
+  background-color: #ffffff;
+}
+
+.sp-testi-quote-ring {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Start / Contact Page — Choose Your Own Adventure */
+.wdla-contact-page {
+  background-color: #ffffff;
+  color: #333333;
+  font-family: 'Inter', var(--font-primary), sans-serif;
+}
+
+.wdla-contact-header {
+  padding: 40px 24px 36px;
+  text-align: center;
+}
+
+.wdla-adventure-section {
+  padding: 0 6% 70px;
+}
+
+.wdla-adventure-grid {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.wdla-adventure-card {
+  position: relative;
+  height: 440px;
+  border: none;
+  padding: 32px;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16);
+  background: #111111;
+}
+
+.wdla-adventure-card.is-selected {
+  outline: 3px solid #222222;
+  outline-offset: 4px;
+}
+
+.wdla-adventure-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.wdla-adventure-card:hover .wdla-adventure-bg {
+  transform: scale(1.07);
+}
+
+.wdla-adventure-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 16, 26, 0.48);
+}
+
+.wdla-adventure-title {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.25;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+/* Interactive #reveal Intake Drawer */
+.wdla-reveal-section {
+  background-color: #ffffff;
+  padding: 40px 6% 90px;
+  border-top: 1px solid #efefef;
+}
+
+.wdla-reveal-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.wdla-reveal-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 50px;
+}
+
+.wdla-reveal-sub {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #666666;
+  margin: 14px 0 0;
+}
+
+.wdla-reveal-columns {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.wdla-reveal-col-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #222222;
+  margin: 0 0 14px;
+}
+
+.wdla-reveal-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #444444;
+}
+
+.wdla-reveal-copy {
+  font-size: 15px;
+  line-height: 1.75;
+  color: #555555;
+  margin: 0 0 28px;
+}
+
+.wdla-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wdla-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wdla-contact-form input[type='text'],
+.wdla-contact-form input[type='email'],
+.wdla-contact-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #d4d4d4;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #222222;
+  background: #fafafa;
+}
+
+.wdla-contact-form input:focus,
+.wdla-contact-form textarea:focus {
+  outline: none;
+  border-color: #222222;
+  background: #ffffff;
+}
+
+.wdla-project-types-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #444444;
+  margin-bottom: 10px;
+}
+
+.wdla-project-types-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+
+.wdla-type-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  color: #333333;
+  cursor: pointer;
+}
+
+.wdla-form-submit {
+  align-self: flex-start;
+  padding: 14px 36px;
+  background-color: #222222;
+  color: #ffffff;
+  border: none;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.wdla-form-submit:hover {
+  background-color: #000000;
+  transform: translateY(-2px);
+}
+
+.wdla-form-success {
+  padding: 28px;
+  background: #f8f8f8;
+  border: 1px solid #e2e2e2;
+  border-radius: 4px;
+}
+
+/* Quick Chat Band */
+.wdla-quickchat-section {
+  background-color: #fafafa;
+  padding: 72px 24px;
+  text-align: center;
+}
+
+.wdla-quickchat-title {
+  font-size: clamp(24px, 2.5vw, 34px);
+  font-weight: 300;
+  color: #555555;
+  margin: 0 0 24px;
+}
+
+.wdla-schedule-modal {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  color: #222222;
+  border-radius: 10px;
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+}
+
+.wdla-schedule-modal .case-modal-close {
+  background: #f2f2f2;
+  color: #222222;
+  border-color: #dddddd;
+}
+
+.wdla-schedule-modal h3 {
+  font-size: 26px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+
+.wdla-schedule-modal p {
+  font-size: 15px;
+  color: #666666;
+  margin: 0 0 24px;
+}
+
+.wdla-schedule-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   align-items: center;
 }
 
-.about-industries-title {
-  font-family: var(--font-headline);
-  font-size: 38px;
-  font-weight: 300;
-  color: #1a1a1a;
-  margin-bottom: 24px;
-  letter-spacing: -0.5px;
-}
-
-.about-industries-list {
-  font-family: var(--font-primary);
-  font-size: 13px;
-  font-weight: 500;
-  color: #555555;
-  line-height: 2;
-  max-width: 820px;
-  margin-bottom: 60px;
-  letter-spacing: 0.2px;
-}
-
-.about-industries-image-wrap {
-  width: 100%;
-  max-width: 1000px;
-  overflow: hidden;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-}
-
-.about-industries-image {
-  width: 100%;
-  height: auto;
-  display: block;
-  transition: transform 0.6s ease;
-}
-
-.about-industries-image-wrap:hover .about-industries-image {
-  transform: scale(1.02);
-}
-
-/* Nav styles override when on About Page (and not scrolled) */
-.about-page-wrapper:not(.is-scrolled) .sp-nav .sp-nav-item {
-  color: rgba(0, 0, 0, 0.6);
-}
-
-.about-page-wrapper:not(.is-scrolled) .sp-nav .sp-nav-item:hover,
-.about-page-wrapper:not(.is-scrolled) .sp-nav .sp-nav-active {
-  color: #000000;
-  border-bottom-color: #000000;
-}
-
-.about-page-wrapper .sp-nav--scrolled {
-  background-color: rgba(11, 11, 12, 0.95);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-}
-
 @media (max-width: 900px) {
-  .about-industries-section {
-    padding-top: 120px;
+  .wdla-home-sv-grid,
+  .wdla-work-masonry-grid,
+  .wdla-adventure-grid,
+  .wdla-reveal-columns,
+  .wdla-form-row {
+    grid-template-columns: 1fr;
   }
-  .about-industries-title {
-    font-size: 30px;
+  .wdla-work-card.is-staggered {
+    margin-top: 0;
   }
-  .about-industries-list {
-    margin-bottom: 40px;
+  .wdla-adventure-card {
+    height: 300px;
   }
 }
