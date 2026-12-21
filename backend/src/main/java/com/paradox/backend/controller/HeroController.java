@@ -14,8 +14,8 @@ public class HeroController {
     @GetMapping("/hero-data")
     public HeroData getHeroData() {
         return new HeroData(
-            "every brand needs a story",
-            "WHAT'S YOURS?",
+            "every brand has a summit",
+            "WE'LL GET YOU THERE.",
             List.of("ABOUT", "WORK", "SERVICES"),
             "START",
             "START NOW"

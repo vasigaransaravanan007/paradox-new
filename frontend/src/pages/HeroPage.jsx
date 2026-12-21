@@ -1,63 +1,59 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { CASE_STUDIES } from '../data/caseStudies'
 import { SiteHeader, SplitReveal, PreFooterCTA, SiteFooter } from '../components/WedesignShared'
 
 const FALLBACK_DATA = {
-  subtitle: 'every brand needs a story',
-  title: "WHAT'S YOURS?",
+  subtitle: 'every brand has a summit',
+  title: "WE'LL GET YOU THERE.",
   heroBtnText: 'START NOW'
 }
 
 const SERVICES_DATA = [
   {
     num: '01',
-    name: 'Strategy',
-    items: ['Brand & SEO Audit', 'Market Research', 'Product Launch', 'Data Analysis', 'Marketing Campaigns']
+    name: 'Brand',
+    items: [
+      'Personal Branding',
+      'Business Branding',
+      'Cinematic Shoots',
+      'Websites & Landing Pages'
+    ]
   },
   {
     num: '02',
-    name: 'Branding',
-    items: ['Naming & Positioning', 'Identity & Mark', 'Brand Guidelines', 'Brand Architecture', 'Visual Concepts']
+    name: 'Reach',
+    items: [
+      'PR & Press',
+      'Social Media',
+      'Advertising',
+      'Email Marketing'
+    ]
   },
   {
     num: '03',
-    name: 'Creative',
-    items: ['Creative Direction', 'Icons & Illustration', 'Graphic & 3D Design', 'Video Production & Editing', 'Web & Mobile App Design']
-  },
-  {
-    num: '04',
-    name: 'Social Media',
-    items: ['Content Calendar', 'Content Production', 'Channel Optimization', 'Community Management', 'Growth Tracking']
-  },
-  {
-    num: '05',
-    name: 'Development',
-    items: ['UI & UX Design', 'Web & Mobile', 'eCommerce', 'Funnel Optimization', 'Conversion & Audience Tracking']
-  },
-  {
-    num: '06',
-    name: 'Promotional',
-    items: ['Photography & Filming', 'Product Placement', 'Brand Sponsorships', 'Contests & Giveaways', 'Live Events']
-  },
-  {
-    num: '07',
-    name: 'Marketing',
-    items: ['Full-Service', 'Content & Copywriting', 'Email & SMS', 'Affiliate & Influencer', 'SEO & Press Releases']
-  },
-  {
-    num: '08',
-    name: 'Advertising',
-    items: ['Campaign Optimization', 'PPC & SEM', 'Paid Social', 'Display, Video & Retargeting', 'Multi-Channel & Device']
+    name: 'Systems',
+    items: [
+      'CRM',
+      'AI Automations',
+      'Funnels & Conversion Tracking',
+      'Analytics & Reporting'
+    ]
   }
 ]
-
-const AWARD_SLOTS = [1, 2, 3, 4]
 
 function HeroPage() {
   const [data, setData] = useState(FALLBACK_DATA)
   const [parallaxOffset, setParallaxOffset] = useState({ x: 0, y: 0 })
   const [selectedStudy, setSelectedStudy] = useState(null)
+  const [currentSlide, setCurrentSlide] = useState(0)
+  const [casesRevealed, setCasesRevealed] = useState(false)
+  const [dragOffset, setDragOffset] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+
+  const casesSectionRef = useRef(null)
+  const dragStartX = useRef(0)
+  const didDrag = useRef(false)
 
   useEffect(() => {
     fetch('http://localhost:8085/api/hero-data')
@@ -68,7 +64,8 @@ function HeroPage() {
       .then((fetchedData) => {
         setData({
           ...fetchedData,
-          subtitle: 'every brand needs a story'
+          subtitle: fetchedData.subtitle || FALLBACK_DATA.subtitle,
+          title: fetchedData.title || FALLBACK_DATA.title
         })
       })
       .catch(() => {})
@@ -84,6 +81,75 @@ function HeroPage() {
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
+
+  // Trigger wedesign.la-style mask-reveal when Featured Case Studies enters viewport
+  useEffect(() => {
+    const el = casesSectionRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setCasesRevealed(true)
+          observer.disconnect()
+        }
+      },
+      { threshold: 0.15 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % CASE_STUDIES.length)
+  }, [])
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev - 1 + CASE_STUDIES.length) % CASE_STUDIES.length)
+  }, [])
+
+  // Keyboard arrow navigation when case studies section is in view
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (selectedStudy) return
+      const el = casesSectionRef.current
+      if (!el) return
+      const rect = el.getBoundingClientRect()
+      const inView = rect.top < window.innerHeight * 0.75 && rect.bottom > window.innerHeight * 0.25
+      if (!inView) return
+      if (e.key === 'ArrowRight') nextSlide()
+      if (e.key === 'ArrowLeft') prevSlide()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [nextSlide, prevSlide, selectedStudy])
+
+  // Mouse / touch drag handlers for wedesign.la-style swipe
+  const handlePointerDown = (e) => {
+    if (e.target.closest('button, a')) return
+    setIsDragging(true)
+    dragStartX.current = e.clientX
+    didDrag.current = false
+  }
+
+  const handlePointerMove = (e) => {
+    if (!isDragging) return
+    const delta = e.clientX - dragStartX.current
+    if (Math.abs(delta) > 6) didDrag.current = true
+    setDragOffset(delta)
+  }
+
+  const handlePointerUp = () => {
+    if (!isDragging) return
+    setIsDragging(false)
+    if (dragOffset < -60) {
+      nextSlide()
+    } else if (dragOffset > 60) {
+      prevSlide()
+    }
+    setDragOffset(0)
+  }
+
+  const activeStudy = CASE_STUDIES[currentSlide]
 
   return (
     <div className="wdla-home-page">
@@ -108,16 +174,18 @@ function HeroPage() {
         </main>
       </div>
 
-      {/* 2. Mission, Dual Pill CTAs & Blank Awards Row (wedesign.la white editorial band) */}
+      {/* 2. Second Slide — Growth is a climb */}
       <section className="wdla-home-mission">
         <div className="wdla-mission-inner">
           <SplitReveal>
-            <h6 className="wdla-mission-eyebrow">Where Strategy, Creative, and Systems Intersect</h6>
+            <h6 className="wdla-mission-eyebrow">
+              Growth is a climb, and the right guide makes all the difference.
+            </h6>
           </SplitReveal>
 
           <SplitReveal delay={100}>
             <h1 className="wdla-mission-headline">
-              Our mission is clear &mdash; to build digital experiences that demand attention and drive growth. We believe in a simple contradiction: that the most impactful creative is backed by the most precise systems. We make your brand impossible to ignore.
+              Every brand has a different route. We map the terrain, build the marketing system your brand needs to reach the top. From the first click to the closed deal, we&rsquo;re with you, so the climb ends at the summit, not halfway.
             </h1>
           </SplitReveal>
 
@@ -132,69 +200,107 @@ function HeroPage() {
         </div>
       </section>
 
-      {/* 3. Featured Case Studies Section (Blue Yonder 3D Flip Grid) */}
-      <section className="case-studies-section" id="case-studies">
-        <div className="cases-header">
+      {/* 3. Proven Results / Featured Case Studies (wedesign.la Centered Slider + Mask Reveal + Parallax) */}
+      <section
+        ref={casesSectionRef}
+        className={`wdla-cases-section ${casesRevealed ? 'is-revealed' : ''}`}
+        id="case-studies"
+        style={{ backgroundColor: activeStudy.bgColor }}
+      >
+        <div className="wdla-cases-header">
           <div>
-            <span className="cases-eyebrow">PROVEN RESULTS</span>
+            <span className="wdla-cases-eyebrow">PROVEN RESULTS</span>
             <SplitReveal>
-              <h2 className="cases-title">Featured Case Studies</h2>
+              <h2 className="wdla-cases-title">Featured Case Studies</h2>
             </SplitReveal>
           </div>
-          <p className="cases-subtitle">
-            Hover any card to reveal the strategy and measurable impact behind each brand.
-          </p>
+
+          <div className="wdla-cases-controls">
+            <span className="wdla-cases-counter">
+              {String(currentSlide + 1).padStart(2, '0')} / {String(CASE_STUDIES.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              className="wdla-control-btn"
+              onClick={prevSlide}
+              aria-label="Previous Project"
+            >
+              <span className="wdla-arrow-left" />
+            </button>
+            <button
+              type="button"
+              className="wdla-control-btn"
+              onClick={nextSlide}
+              aria-label="Next Project"
+            >
+              <span className="wdla-arrow-right" />
+            </button>
+          </div>
         </div>
 
-        <div className="cases-flip-grid">
-          {CASE_STUDIES.map((study) => (
-            <div key={study.id} className="case-flip-card" tabIndex={0}>
-              <div className="case-flip-inner">
-                <div className="case-flip-front">
-                  <img src={study.image} alt={study.title} className="case-flip-image" />
-                  <div className="case-flip-scrim" />
-                  <div className="case-flip-front-content">
-                    <span className="case-flip-front-cat">{study.category}</span>
-                    <h3 className="case-flip-front-title">{study.title}</h3>
-                  </div>
-                </div>
+        <div
+          className={`wdla-cases-viewport ${isDragging ? 'is-dragging' : ''}`}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+          onPointerLeave={handlePointerUp}
+        >
+          <div
+            className="wdla-cases-track"
+            style={{
+              transform: `translate3d(calc(50% - var(--slide-w) / 2 - ${currentSlide} * (var(--slide-w) + var(--slide-gap)) + ${dragOffset}px), 0, 0)`,
+              transition: isDragging ? 'none' : 'transform 1.2s cubic-bezier(0.22, 1, 0.36, 1)'
+            }}
+          >
+            {CASE_STUDIES.map((study, idx) => {
+              const offset = idx - currentSlide
+              const isActive = idx === currentSlide
+              const parallaxX = offset === 0 ? '0%' : offset > 0 ? '-18%' : '18%'
 
-                <div className="case-flip-back">
-                  <div className="case-flip-back-top">
-                    <span className="case-flip-back-cat">{study.category}</span>
-                    <h3 className="case-flip-back-title">{study.title}</h3>
-                    <span className="case-flip-divider" />
-                  </div>
-
-                  <div className="case-flip-back-body">
-                    <div className="case-flip-detail-block">
-                      <span
-                        className="case-flip-label"
-                        style={{ color: study.accent === '#2563eb' ? '#60a5fa' : '#f87171' }}
-                      >
-                        WHAT WE DID
-                      </span>
-                      <p className="case-flip-text">{study.whatWeDid}</p>
+              return (
+                <article
+                  key={study.id}
+                  className={`wdla-case-slide ${isActive ? 'is-active' : 'is-inactive'}`}
+                  onClick={() => {
+                    if (didDrag.current) return
+                    if (isActive) {
+                      setSelectedStudy(study)
+                    } else {
+                      setCurrentSlide(idx)
+                    }
+                  }}
+                >
+                  <div className="wdla-case-image-frame">
+                    <div className="wdla-mask-layer-1">
+                      <div className="wdla-mask-layer-2">
+                        <div
+                          className="wdla-case-parallax"
+                          style={{
+                            transform: `translate3d(${parallaxX}, 0, 0)`,
+                            transition: isDragging ? 'none' : 'transform 1.2s cubic-bezier(0.22, 1, 0.36, 1)'
+                          }}
+                        >
+                          <img
+                            src={study.image}
+                            alt={study.title}
+                            className="wdla-case-img"
+                            draggable={false}
+                          />
+                        </div>
+                      </div>
                     </div>
-
-                    <div className="case-flip-detail-block">
-                      <span className="case-flip-label-muted">RESULT GIVEN</span>
-                      <p className="case-flip-result">{study.resultGiven}</p>
-                    </div>
                   </div>
 
-                  <button
-                    type="button"
-                    className="case-flip-btn"
-                    style={{ backgroundColor: study.accent }}
-                    onClick={() => setSelectedStudy(study)}
-                  >
-                    VIEW DETAILS <span aria-hidden="true">&rarr;</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
+                  <div className="wdla-case-meta">
+                    <span className="wdla-case-cat">{study.category}</span>
+                    <h3 className="wdla-case-name">{study.title}</h3>
+                    <p className="wdla-case-result">{study.resultGiven}</p>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
         </div>
 
         {selectedStudy && (
@@ -234,7 +340,7 @@ function HeroPage() {
         )}
       </section>
 
-      {/* 4. Services Grid (wedesign.la white bg + #f8f8f8 cards + underline-hover) */}
+      {/* 4. Services Grid (Brand · Reach · Systems) */}
       <section className="wdla-home-services">
         <div className="wdla-home-services-inner">
           <SplitReveal>

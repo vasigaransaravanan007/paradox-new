@@ -2631,7 +2631,7 @@ body {
 
 .wdla-home-sv-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 28px;
 }
 
@@ -3145,5 +3145,285 @@ body {
   }
   .wdla-adventure-card {
     height: 300px;
+  }
+}
+
+/* =====================================================
+   PROVEN RESULTS / FEATURED CASE STUDIES SLIDER
+   wedesign.la style: centered active slide, 2.25 view,
+   mask-reveal on scroll, inner parallax, dynamic bg
+   ===================================================== */
+.wdla-cases-section {
+  --slide-w: min(600px, 44vw);
+  --slide-gap: 60px;
+  position: relative;
+  width: 100%;
+  padding: 120px 0 130px;
+  color: #ffffff;
+  overflow: hidden;
+  transition: background-color 0.55s ease;
+  z-index: 10;
+}
+
+.wdla-cases-header {
+  max-width: 1240px;
+  margin: 0 auto 60px;
+  padding: 0 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.wdla-cases-eyebrow {
+  display: block;
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 10px;
+}
+
+.wdla-cases-title {
+  font-family: var(--font-primary);
+  font-size: clamp(32px, 4vw, 50px);
+  font-weight: 300;
+  letter-spacing: -1px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.wdla-cases-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.wdla-cases-counter {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-right: 6px;
+}
+
+.wdla-control-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.wdla-control-btn:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  transform: scale(1.05);
+}
+
+.wdla-arrow-left,
+.wdla-arrow-right {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  transition: border-color 0.25s ease;
+}
+
+.wdla-arrow-left {
+  transform: rotate(-45deg);
+  margin-left: 4px;
+}
+
+.wdla-arrow-right {
+  transform: rotate(135deg);
+  margin-right: 4px;
+}
+
+.wdla-control-btn:hover .wdla-arrow-left,
+.wdla-control-btn:hover .wdla-arrow-right {
+  border-color: #111111;
+}
+
+.wdla-cases-viewport {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.wdla-cases-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.wdla-cases-track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--slide-gap);
+  will-change: transform;
+}
+
+.wdla-case-slide {
+  flex: 0 0 var(--slide-w);
+  width: var(--slide-w);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wdla-case-slide.is-active {
+  opacity: 1;
+}
+
+.wdla-case-slide.is-inactive {
+  opacity: 0.14;
+}
+
+.wdla-case-slide.is-inactive:hover {
+  opacity: 0.32;
+}
+
+.wdla-case-image-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.35 / 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: rgba(0, 0, 0, 0.15);
+}
+
+/* wedesign.la mask-reveal nested layers on scroll into view */
+.wdla-mask-layer-1,
+.wdla-mask-layer-2 {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+
+.wdla-mask-layer-1 {
+  transform: translate3d(-100%, 0, 0);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wdla-mask-layer-2 {
+  transform: translate3d(100%, 0, 0) scale(1.2);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wdla-cases-section.is-revealed .wdla-mask-layer-1,
+.wdla-cases-section.is-revealed .wdla-mask-layer-2 {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.wdla-case-parallax {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+.wdla-case-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.wdla-case-slide.is-active:hover .wdla-case-img {
+  transform: scale(1.05);
+}
+
+.wdla-case-meta {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transform: translate3d(0, 28px, 0);
+  opacity: 0;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s, opacity 0.85s ease 0.15s;
+}
+
+.wdla-cases-section.is-revealed .wdla-case-meta {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.wdla-case-cat {
+  font-family: var(--font-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 8px;
+}
+
+.wdla-case-name {
+  font-family: var(--font-primary);
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px;
+  position: relative;
+  display: inline-block;
+}
+
+.wdla-case-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: #ffffff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.wdla-case-slide.is-active:hover .wdla-case-name::after {
+  transform: scaleX(1);
+}
+
+.wdla-case-result {
+  font-family: var(--font-primary);
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+  letter-spacing: 0.4px;
+}
+
+@media (max-width: 1024px) {
+  .wdla-cases-section {
+    --slide-w: 58vw;
+    --slide-gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wdla-cases-section {
+    --slide-w: 78vw;
+    --slide-gap: 20px;
+    padding: 80px 0 90px;
+  }
+  .wdla-cases-header {
+    padding: 0 6%;
+    margin-bottom: 40px;
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
