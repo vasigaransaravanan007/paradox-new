@@ -104,17 +104,29 @@ export function AnimatedCounter({
  * - 'contact': white bg, black logo, muted gray nav, solid black START
  */
 export function SiteHeader({ theme = 'home', activePage = '' }) {
+  const [menuOpen, setMenuOpen] = useState(false)
   const isOverlay = theme === 'home' || theme === 'about'
   const isDark = theme === 'home' || theme === 'about' || theme === 'services'
-  const isMulticolor = theme === 'work' || theme === 'services'
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  const closeMenu = () => setMenuOpen(false)
 
   return (
-    <header className={`wdla-header wdla-header--${theme} ${isOverlay ? 'is-overlay' : 'is-solid'}`}>
+    <header className={`wdla-header wdla-header--${theme} ${isOverlay ? 'is-overlay' : 'is-solid'} ${menuOpen ? 'is-menu-open' : ''}`}>
       <div className="wdla-header-inner">
         <Link
           to="/"
           className={`wdla-logo wdla-logo--img ${isDark ? 'is-on-dark' : ''}`}
           aria-label="Paradox Home"
+          onClick={closeMenu}
         >
           <img
             src={
@@ -127,17 +139,29 @@ export function SiteHeader({ theme = 'home', activePage = '' }) {
           />
         </Link>
 
-        <nav className="wdla-nav">
-          <Link to="/about" className={`wdla-nav-link ${activePage === 'about' ? 'is-active' : ''}`}>
+        <button
+          type="button"
+          className={`wdla-menu-toggle ${isDark ? 'is-on-dark' : ''} ${menuOpen ? 'is-open' : ''}`}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((prev) => !prev)}
+        >
+          <span className="wdla-menu-bar" />
+          <span className="wdla-menu-bar" />
+          <span className="wdla-menu-bar" />
+        </button>
+
+        <nav className={`wdla-nav ${menuOpen ? 'is-open' : ''}`}>
+          <Link to="/about" className={`wdla-nav-link ${activePage === 'about' ? 'is-active' : ''}`} onClick={closeMenu}>
             About
           </Link>
-          <Link to="/work" className={`wdla-nav-link ${activePage === 'work' ? 'is-active' : ''}`}>
+          <Link to="/work" className={`wdla-nav-link ${activePage === 'work' ? 'is-active' : ''}`} onClick={closeMenu}>
             Work
           </Link>
-          <Link to="/services" className={`wdla-nav-link ${activePage === 'services' ? 'is-active' : ''}`}>
+          <Link to="/services" className={`wdla-nav-link ${activePage === 'services' ? 'is-active' : ''}`} onClick={closeMenu}>
             Services
           </Link>
-          <Link to="/start" className={`wdla-topnav-btn wdla-topnav-btn--${theme}`}>
+          <Link to="/start" className={`wdla-topnav-btn wdla-topnav-btn--${theme}`} onClick={closeMenu}>
             Start
           </Link>
         </nav>
