@@ -143,13 +143,11 @@ function ServicesPage() {
         <div className="sp-hero-illustration" aria-hidden="true">
           <div className="sp-monitor">
             <div className="sp-monitor-screen">
-              <div className="sp-monitor-bars">
-                <span className="sp-mbar sp-mbar1" />
-                <span className="sp-mbar sp-mbar2" />
-                <span className="sp-mbar sp-mbar3" />
-                <span className="sp-mbar sp-mbar4" />
-                <span className="sp-mbar sp-mbar5" />
-              </div>
+              <img
+                src="/images/paradox_logo_horiz_white.png"
+                alt="Paradox"
+                className="sp-monitor-logo"
+              />
             </div>
             <div className="sp-monitor-stand" />
             <div className="sp-monitor-base" />
