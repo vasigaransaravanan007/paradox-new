@@ -53,7 +53,6 @@ const AWARD_SLOTS = [
 
 const CLIENTS = [
   { id: 'edupath', name: 'EduPath', sub: 'Educational Consultant', logo: '/images/clients/edupath.jpg' },
-  { id: 'taha', name: 'Taha Media', sub: 'Media Agency', logo: '/images/clients/taha-media.jpg' },
   { id: 'muvidha', name: 'Muvidha', sub: 'Clothing Brand', logo: '/images/clients/muvidha.jpg' },
   { id: 'myhanoitrip', name: 'MyHanoiTrip.com', sub: 'Travel Agency', logo: '/images/clients/myhanoitrip.jpg' },
   { id: 'inopro', name: 'Inopro', sub: 'Tech Services', logo: '/images/clients/inopro.jpg' },

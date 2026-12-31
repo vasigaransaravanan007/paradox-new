@@ -207,30 +207,6 @@ export function SiteFooter() {
             <li><Link to="/start" className="wdla-footer-link">Contact</Link></li>
           </ul>
         </div>
-
-        <div className="wdla-footer-col">
-          <h6 className="wdla-footer-heading">Latest Works</h6>
-          <ul className="wdla-footer-list">
-            <li><a href="/#case-studies" className="wdla-footer-link">Taha Media</a></li>
-            <li><a href="/#case-studies" className="wdla-footer-link">Inopro</a></li>
-            <li><a href="/#case-studies" className="wdla-footer-link">Muvidha Styles</a></li>
-            <li><a href="/#case-studies" className="wdla-footer-link">EduPath Consulting</a></li>
-            <li><a href="/#case-studies" className="wdla-footer-link">Surya Velmayil</a></li>
-            <li><a href="/#case-studies" className="wdla-footer-link">Baklava Bay</a></li>
-          </ul>
-        </div>
-
-        <div className="wdla-footer-col">
-          <h6 className="wdla-footer-heading">Industries</h6>
-          <ul className="wdla-footer-list">
-            <li><Link to="/start" className="wdla-footer-link">Travel Agency</Link></li>
-            <li><Link to="/start" className="wdla-footer-link">Clothing &amp; Apparel</Link></li>
-            <li><Link to="/start" className="wdla-footer-link">Educational Consultancy</Link></li>
-            <li><Link to="/start" className="wdla-footer-link">Media Agency</Link></li>
-            <li><Link to="/start" className="wdla-footer-link">Tech Services</Link></li>
-            <li><Link to="/start" className="wdla-footer-link">Sweets &amp; Culinary</Link></li>
-          </ul>
-        </div>
       </div>
 
       <div className="wdla-copyright-bar">

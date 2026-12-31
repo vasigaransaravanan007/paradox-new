@@ -154,17 +154,5 @@ export const CASE_STUDIES = [
     image: '/images/clients/frozenia.png',
     accent: '#2563eb',
     bgColor: '#6D28D9'
-  },
-  {
-    id: 'h-byju',
-    title: 'H byju',
-    category: 'PERSONAL BRAND',
-    whatWeDid: 'Personal Branding & Content Engine',
-    resultGiven: 'AUTHORITY POSITIONING & INBOUND DEALS',
-    description:
-      'Built a distinctive personal brand narrative, executive content system, and conversion funnel that turned audience attention into inbound opportunities.',
-    image: '/images/case_study_surya.jpg',
-    accent: '#dc2626',
-    bgColor: '#1E293B'
   }
 ]
