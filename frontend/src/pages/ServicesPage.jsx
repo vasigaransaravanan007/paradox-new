@@ -102,10 +102,26 @@ const TESTIMONIALS = [
 
 function ServicesPage() {
   const [testimonialIdx, setTestimonialIdx] = useState(0)
+  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 })
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+
+  const handleHeroMouseMove = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2
+    setMouseOffset({ x, y })
+  }
+
+  const handleHeroMouseLeave = () => {
+    setMouseOffset({ x: 0, y: 0 })
+  }
+
+  const layerStyle = (depth) => ({
+    transform: `translate3d(${mouseOffset.x * depth}px, ${mouseOffset.y * depth * 0.6}px, 0)`
+  })
 
   const prevTestimonial = () =>
     setTestimonialIdx((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)
@@ -118,7 +134,11 @@ function ServicesPage() {
       <SiteHeader theme="services" activePage="services" />
 
       {/* Dark Hero + 3D Studio Desk Illustration */}
-      <section className="sp-hero">
+      <section
+        className="sp-hero"
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
+      >
         <div className="sp-hero-body">
           <SplitReveal>
             <h1 className="sp-hero-title">Our Services</h1>
@@ -131,16 +151,99 @@ function ServicesPage() {
         </div>
 
         <div className="sp-hero-illustration" aria-hidden="true">
-          <div className="sp-monitor">
-            <div className="sp-monitor-screen">
-              <img
-                src="/images/paradox_logo_horiz_white.png"
-                alt="Paradox"
-                className="sp-monitor-logo"
-              />
+          <div className="sp-desk-stage">
+            <div className="sp-desk-glow" />
+
+            {/* Aa Typography Block (far left) */}
+            <div className="sp-prop sp-prop-aa" style={layerStyle(14)}>
+              <span className="sp-aa-text">Aa</span>
             </div>
-            <div className="sp-monitor-stand" />
-            <div className="sp-monitor-base" />
+
+            {/* Desk Lamp (left) */}
+            <div className="sp-prop sp-prop-lamp" style={layerStyle(8)}>
+              <div className="sp-lamp-head">
+                <div className="sp-lamp-bulb" />
+              </div>
+              <div className="sp-lamp-arm" />
+              <div className="sp-lamp-base" />
+            </div>
+
+            {/* Speech Bubble (mid-left) */}
+            <div className="sp-prop sp-prop-bubble" style={layerStyle(15)}>
+              <div className="sp-bubble-body">
+                <span className="sp-bubble-dot" />
+                <span className="sp-bubble-dot" />
+                <span className="sp-bubble-dot" />
+              </div>
+              <div className="sp-bubble-tail" />
+            </div>
+
+            {/* Main Desktop Monitor (center) */}
+            <div className="sp-prop sp-prop-monitor" style={layerStyle(6)}>
+              <div className="sp-monitor">
+                <div className="sp-monitor-screen">
+                  <img
+                    src="/images/paradox_logo_horiz_white.png"
+                    alt="Paradox"
+                    className="sp-monitor-logo"
+                  />
+                </div>
+                <div className="sp-monitor-stand" />
+                <div className="sp-monitor-base" />
+              </div>
+            </div>
+
+            {/* Smartphone (front-left of monitor) */}
+            <div className="sp-prop sp-prop-phone" style={layerStyle(18)}>
+              <div className="sp-phone-screen">
+                <img
+                  src="/images/paradox_logo_horiz_white.png"
+                  alt="Paradox"
+                  className="sp-phone-logo"
+                />
+              </div>
+            </div>
+
+            {/* Credit Card (front-center-right) */}
+            <div className="sp-prop sp-prop-card" style={layerStyle(16)}>
+              <div className="sp-card-chip" />
+              <div className="sp-card-lines">
+                <span />
+                <span />
+              </div>
+            </div>
+
+            {/* Padlock (mid-right) */}
+            <div className="sp-prop sp-prop-lock" style={layerStyle(13)}>
+              <div className="sp-lock-shackle" />
+              <div className="sp-lock-body">
+                <span className="sp-lock-keyhole" />
+              </div>
+            </div>
+
+            {/* Laptop (right) */}
+            <div className="sp-prop sp-prop-laptop" style={layerStyle(9)}>
+              <div className="sp-laptop-lid">
+                <div className="sp-laptop-screen">
+                  <img
+                    src="/images/paradox_logo_horiz_white.png"
+                    alt="Paradox"
+                    className="sp-laptop-logo"
+                  />
+                </div>
+              </div>
+              <div className="sp-laptop-base" />
+            </div>
+
+            {/* Camera (far right) */}
+            <div className="sp-prop sp-prop-camera" style={layerStyle(17)}>
+              <div className="sp-camera-top" />
+              <div className="sp-camera-body">
+                <div className="sp-camera-lens">
+                  <div className="sp-camera-glass" />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

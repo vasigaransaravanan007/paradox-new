@@ -132,7 +132,6 @@ function AboutPage() {
           muted
           playsInline
           preload="auto"
-          poster="/images/about-crowd.jpg"
         >
           <source src="/videos/about-bg.mp4" type="video/mp4" />
         </video>
