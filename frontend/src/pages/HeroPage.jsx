@@ -190,9 +190,9 @@ function HeroPage() {
           </SplitReveal>
 
           <div className="wdla-mission-actions">
-            <Link to="/work" className="wdla-pill-outline">
+            <a href="#case-studies" className="wdla-pill-outline">
               View Portfolio <span aria-hidden="true">&rarr;</span>
-            </Link>
+            </a>
             <Link to="/start" className="wdla-pill-solid">
               Get a Free Quote <span aria-hidden="true">&rarr;</span>
             </Link>

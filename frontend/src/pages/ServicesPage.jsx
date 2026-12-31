@@ -12,43 +12,33 @@ import {
 const SERVICES = [
   {
     num: '01',
-    name: 'Strategy',
-    items: ['Brand & SEO Audit', 'Market Research', 'Product Launch', 'Data Analysis', 'Marketing Campaigns']
+    name: 'Brand',
+    items: [
+      'Personal Branding',
+      'Business Branding',
+      'Cinematic Shoots',
+      'Websites & Landing Pages'
+    ]
   },
   {
     num: '02',
-    name: 'Branding',
-    items: ['Naming & Positioning', 'Identity & Mark', 'Brand Guidelines', 'Brand Architecture', 'Visual Concepts']
+    name: 'Reach',
+    items: [
+      'PR & Press',
+      'Social Media',
+      'Advertising',
+      'Email Marketing'
+    ]
   },
   {
     num: '03',
-    name: 'Creative',
-    items: ['Creative Direction', 'Icons & Illustration', 'Graphic & 3D Design', 'Video Production & Editing', 'Web & Mobile App Design']
-  },
-  {
-    num: '04',
-    name: 'Social Media',
-    items: ['Content Calendar', 'Content Production', 'Channel Optimization', 'Community Management', 'Growth Tracking']
-  },
-  {
-    num: '05',
-    name: 'Development',
-    items: ['UI & UX Design', 'Web & Mobile', 'eCommerce', 'Funnel Optimization', 'Conversion & Audience Tracking']
-  },
-  {
-    num: '06',
-    name: 'Promotional',
-    items: ['Photography & Filming', 'Product Placement', 'Brand Sponsorships', 'Contests & Giveaways', 'Live Events']
-  },
-  {
-    num: '07',
-    name: 'Marketing',
-    items: ['Full-Service', 'Content & Copywriting', 'Email & SMS', 'Affiliate & Influencer', 'SEO & Press Releases']
-  },
-  {
-    num: '08',
-    name: 'Advertising',
-    items: ['Campaign Optimization', 'PPC & SEM', 'Paid Social', 'Display, Video & Retargeting', 'Multi-Channel & Device']
+    name: 'Systems',
+    items: [
+      'CRM',
+      'AI Automations',
+      'Funnels & Conversion Tracking',
+      'Analytics & Reporting'
+    ]
   }
 ]
 

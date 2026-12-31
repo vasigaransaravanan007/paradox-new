@@ -155,9 +155,6 @@ export function SiteHeader({ theme = 'home', activePage = '' }) {
           <Link to="/about" className={`wdla-nav-link ${activePage === 'about' ? 'is-active' : ''}`} onClick={closeMenu}>
             About
           </Link>
-          <Link to="/work" className={`wdla-nav-link ${activePage === 'work' ? 'is-active' : ''}`} onClick={closeMenu}>
-            Work
-          </Link>
           <Link to="/services" className={`wdla-nav-link ${activePage === 'services' ? 'is-active' : ''}`} onClick={closeMenu}>
             Services
           </Link>
@@ -207,7 +204,6 @@ export function SiteFooter() {
             <li><Link to="/" className="wdla-footer-link">Home</Link></li>
             <li><Link to="/about" className="wdla-footer-link">About</Link></li>
             <li><Link to="/services" className="wdla-footer-link">Services</Link></li>
-            <li><Link to="/work" className="wdla-footer-link">Work</Link></li>
             <li><Link to="/start" className="wdla-footer-link">Contact</Link></li>
           </ul>
         </div>
@@ -215,12 +211,12 @@ export function SiteFooter() {
         <div className="wdla-footer-col">
           <h6 className="wdla-footer-heading">Latest Works</h6>
           <ul className="wdla-footer-list">
-            <li><Link to="/work" className="wdla-footer-link">Taha Media</Link></li>
-            <li><Link to="/work" className="wdla-footer-link">Inopro</Link></li>
-            <li><Link to="/work" className="wdla-footer-link">Muvidha Styles</Link></li>
-            <li><Link to="/work" className="wdla-footer-link">EduPath Consulting</Link></li>
-            <li><Link to="/work" className="wdla-footer-link">Surya Velmayil</Link></li>
-            <li><Link to="/work" className="wdla-footer-link">Baklava Bay</Link></li>
+            <li><a href="/#case-studies" className="wdla-footer-link">Taha Media</a></li>
+            <li><a href="/#case-studies" className="wdla-footer-link">Inopro</a></li>
+            <li><a href="/#case-studies" className="wdla-footer-link">Muvidha Styles</a></li>
+            <li><a href="/#case-studies" className="wdla-footer-link">EduPath Consulting</a></li>
+            <li><a href="/#case-studies" className="wdla-footer-link">Surya Velmayil</a></li>
+            <li><a href="/#case-studies" className="wdla-footer-link">Baklava Bay</a></li>
           </ul>
         </div>
 
