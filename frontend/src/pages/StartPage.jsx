@@ -74,7 +74,7 @@ function StartPage() {
           >
             <div
               className="wdla-adventure-bg"
-              style={{ backgroundImage: "url('/images/la_skyline.jpg')" }}
+              style={{ backgroundImage: "url('/images/start_unsure.jpg')" }}
             />
             <div className="wdla-adventure-scrim" />
             <span className="wdla-adventure-title">I&apos;m Not Sure Where to Start</span>
@@ -87,7 +87,7 @@ function StartPage() {
           >
             <div
               className="wdla-adventure-bg"
-              style={{ backgroundImage: "url('/bg.jpg')" }}
+              style={{ backgroundImage: "url('/images/start_ready.jpg')" }}
             />
             <div className="wdla-adventure-scrim" />
             <span className="wdla-adventure-title">I Know Where To Start and Why</span>
